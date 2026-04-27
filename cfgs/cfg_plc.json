@@ -1,0 +1,124 @@
+{
+    "tiempo_heartbeat": 2,
+    "signals": {
+        "heartbeat": {
+            "port": 0.0,
+            
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "fin_lectura": {
+            "port": 4.0,
+            
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "busy": {
+            "port": 0.2,
+            
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "trigger": {
+            "port": 6.1,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "reset": {
+            "port": 6.2,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "changePrg": {
+            "port": 6.3,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "prgAct": {
+            "port": 7.0,
+            "ignore": "False",
+            "datatype": "Byte"
+        },
+        "ready": {
+            "port": 0.1,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "nroPrg": {
+            "port": 1.0,
+            "ignore": "False",
+            "datatype": "Byte"
+        },
+        "res": {
+            "port": 2.0,
+            "ignore": "False",
+            "datatype": "Byte"
+        },
+        "errorcode": {
+            "port": 3.0,
+            "ignore": "False",
+            "datatype": "Byte"
+        },
+        "reset_2": {
+            "port": 6.4,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "ko_control_pasa": {
+            "port": 9.1,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "ok_control_pasa": {
+            "port": 9.0,
+            "ignore": "False",
+            "datatype": "Bool"
+        },
+        "trigger_control_pasa": {
+            "port": 9.2,
+            "ignore": "False",
+            "datatype": "Bool"
+        }
+    },
+    "siemens": {
+        "profinet_config": {
+            "IP": "192.168.0.1",
+            "RACK": 0,
+            "SLOT": 1,
+            "tcp_port": 102
+        },
+        "database": {
+            "pos": 800
+        }
+    },
+    "arduino": {
+        "arduino_port": "/dev/ttyACM0",
+        "arduino_channel": 9600,
+        "arduino_input": {
+            "0.0": 13,
+            "0.1": 11,
+            "0.2": 10,
+            "0.3": 9,
+            "0.4": 6,
+            "0.5": 5,
+            "0.6": 3,
+            "0.7": 7
+        },
+        "arduino_output": {
+            "0.0": 2,
+            "0.1": 12,
+            "0.2": 4,
+            "0.3": 8,
+            "0.4": 23,
+            "0.5": 22,
+            "0.6": 21,
+            "0.7": 20
+        }
+    },
+    "simulated": {
+    "prgAct": [
+        5.0,
+        2
+     ]
+    }
+}

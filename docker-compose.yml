@@ -1,0 +1,239 @@
+version: '2.3'
+
+services:
+  main:
+    build:
+      context: .
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    env_file: 
+      - .env
+    environment:
+      - LOGLEVEL=INFO
+      - PYTHONUNBUFFERED=0
+      - DISPLAY=unix$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - PLC_CONNECTION_TYPE=siemens
+    volumes:
+      - ./cfgs/:/cfgs/ # cfgs
+      - ./src/:/src/ # source code
+      - ./logs/:/logs/ # logs
+      - ./files/:/files/ # files
+      - /tmp/.X11-unix/:/tmp/.X11-unix
+      - /etc/localtime:/etc/localtime:ro  # timezone
+      - /etc/timezone:/etc/timezone:ro  # timezone
+      - /run/udev:/run/udev:ro  # pycam usb
+      - /dev/:/dev/  # pycam usb
+    privileged: true
+    device_cgroup_rules:
+      - 'a 189:* rwm'  # pycam usb
+    network_mode: "host"  # pycam ethernet
+    entrypoint: [ "python", "-u", "/src/main.py"]
+
+
+  api-yolo:
+    image: siali/yolov5_inference_api:x86_64_10
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://api-yolo:5001/healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - "./weights:/weights/"
+    environment: 
+      # Not supported in Jetson
+      - PYTORCH_VRAM_LIMIT=1 
+    stdin_open: true
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5001", "--debug"]
+
+  api-yolo-alicates:
+    image: siali/yolov8-api:1.7.5
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    ports:
+    - "5002:5002"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://api-yolo-alicates:5002/healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - "./weights/:/app/weights/"
+    environment:
+      # Not supported in Jetson
+      - PYTORCH_VRAM_LIMIT=0.7
+    stdin_open: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5002"]
+    
+  api-detectron2:
+    image: siali/detectron2-inference-api:x86_64_2
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    shm_size: "8gb"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ./weights/:/home/appuser/detectron2_repo/weights
+    environment:
+      - DISPLAY=$DISPLAY
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - "9001:9001"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+      - 4.4.4.4
+      - 1.1.1.1
+    restart: unless-stopped
+    stdin_open: true
+    entrypoint: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "9001", "--debug"]
+
+  proxy:
+    image: siali/rely-nginx:1.0.0
+    restart: unless-stopped
+    ports:
+      - 8000:80
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    command: /bin/sh -c "nginx -g 'daemon off;' > /dev/null 2>&1"
+
+  client:
+    image: siali/rely-client:1.5.1
+    tty: true
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+  backend:
+    image: siali/rely-backend:1.3.3
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Madrid
+    stdin_open: true
+    ports:
+      - 9999:9999
+    depends_on:
+      - mongo_db
+    volumes:
+      - ./logs:/logs
+      - /etc/localtime:/etc/localtime:ro  # timezone
+      - /etc/timezone:/etc/timezone:ro  # timezone
+    env_file:
+      - .env
+    tty: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    command: /bin/sh -c "python main.py > /dev/null 2>&1"
+
+  mongo_db:
+    image: mongo:6.0.4
+    volumes:
+      - /media/siali/ecfd21c9-230b-4363-a34a-07696ce8496d:/data/db
+    ports:
+      - 27021:27017
+    restart: unless-stopped
+    entrypoint: [ "/usr/bin/mongod", "--bind_ip_all", "--replSet", "dbrs" ]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+  mongo-express:
+    image: mongo-express:1.0.0-alpha.4
+    restart: unless-stopped
+    ports:
+      - 8081:8081
+    depends_on:
+      - mongo_db
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo_db/?replicaSet=dbrs
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+  mongo_init:
+    image: mongo:6.0.4
+    restart: "no"
+    depends_on:
+      - mongo_db
+    volumes:
+      - ./mongodb/rs-init.sh:/scripts/rs-init.sh
+    command: sh /scripts/rs-init.sh
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+  streamlit_weights:
+    build:
+      context: .
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    env_file: 
+      - .env
+    environment:
+      - LOGLEVEL=DEBUG
+      - PYTHONUNBUFFERED=0
+      - DISPLAY=unix$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - SKIP_EMAIL_PROMPT=true
+      - STREAMLIT_BROWSER_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_EMAIL_PROMPT=false
+      - STREAMLIT_SERVER_HEADLESS=true
+    volumes:
+      - ./src/:/src/ # source code
+      - ./cfgs/:/cfgs/ # cfgs
+      - ./weights/:/weights/
+      - ./logs:/logs
+    privileged: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    ports:
+      - "8001:8001"
+    command: ["streamlit", "run", "/src/streamlit_load_weights.py", "--server.port=8001", "--server.address=0.0.0.0"]

@@ -1,0 +1,1551 @@
+{
+    "pieza_6855": {
+        "model": "pieza_6855",
+        "name": "pieza_6855",
+        "cycle_time": 5,
+        "views_sequence": [
+            [
+                "pos_robot"
+            ],
+            [
+                "frontal_1"
+            ],
+            [
+                "cenital"
+            ],
+            [
+                "frontal_2"
+            ],
+            [
+                "frontal_3"
+            ],
+            [
+                "frontal_4"
+            ]
+        ],
+        "results": [
+            "KO",
+            "REWORK",
+            "OK"
+        ],
+        "bias": "KO",
+        "views": {
+            "pos_robot": {
+                "name": "pos_robot",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_1": {
+                "name": "frontal_1",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_2": {
+                "name": "frontal_2",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_3": {
+                "name": "frontal_3",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_4": {
+                "name": "frontal_4",
+                "camera_name": "camera_frontal"
+            },
+            "cenital": {
+                "name": "cenital",
+                "camera_name": "camera_cenital"
+            }
+        },
+        "rois": {
+            "dedo": {
+                "name": "dedo",
+                "view": "frontal_4",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "OK",
+                "toclassify": true
+            }
+        },
+        "parts": {},
+        "angles": {},
+        "distances": {},
+        "anomalies": {
+            "positivo": {
+                "name": "positivo",
+                "view": "pos_robot",
+                "threshold": 0.14,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "poro": {
+                "name": "poro",
+                "view": "pos_robot",
+                "threshold": 0.25,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "defecto_superficial": {
+                "name": "defecto_superficial",
+                "view": "frontal_1",
+                "threshold": 0.35,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4"
+                ]
+            },
+            "corte": {
+                "name": "corte",
+                "view": "pos_robot",
+                "threshold": 0.14,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "corte_vertical": {
+                "name": "corte_vertical",
+                "view": "pos_robot",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "ojo_tapado": {
+                "name": "ojo_tapado",
+                "view": "frontal_2",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4"
+                ]
+            },
+            "bola_ojo": {
+                "name": "bola_ojo",
+                "view": "frontal_2",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4"
+                ]
+            },
+            "golpe": {
+                "name": "golpe",
+                "view": "pos_robot",
+                "threshold": 0.28,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "golpe_recuperable": {
+                "name": "golpe_recuperable",
+                "view": "pos_robot",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "pos_robot",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital"
+                ]
+            },
+            "arena_ojo": {
+                "name": "arena_ojo",
+                "view": "pos_robot",
+                "threshold": 0.15,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3"
+                ]
+            },
+            "falta_llenado_6855": {
+                "name": "falta_llenado_6855",
+                "view": "pos_robot",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital",
+                    "pos_robot"
+                ]
+            },
+            "union_fria": {
+                "name": "union_fria",
+                "view": "pos_robot",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4"
+                ]
+            },
+            "burbuja": {
+                "name": "burbuja",
+                "view": "pos_robot",
+                "threshold": 0.15,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4"
+                ]
+            },
+            "picotazo": {
+                "name": "picotazo",
+                "view": "cenital",
+                "threshold": 0.35,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "cenital"
+                ]
+            },
+            "arrastre": {
+                "name": "arrastre",
+                "view": "pos_robot",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital",
+                    "pos_robot"
+                ]
+            },
+            "arena_interior": {
+                "name": "arena_interior",
+                "view": "pos_robot",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "cenital",
+                    "pos_robot"
+                ]
+            }
+        }
+    },
+    "pieza_6375": {
+        "model": "pieza_6375",
+        "name": "pieza_6375",
+        "views_sequence": [
+            [
+                "robot_frontal",
+                "robot_cenital"
+            ],
+            [
+                "frontal_1",
+                "cenital_1"
+            ],
+            [
+                "frontal_2",
+                "cenital_2"
+            ],
+            [
+                "frontal_3",
+                "cenital_3"
+            ],
+            [
+                "frontal_4",
+                "cenital_4"
+            ],
+            [
+                "frontal_5",
+                "cenital_5"
+            ]
+        ],
+        "results": [
+            "KO",
+            "REWORK",
+            "OK"
+        ],
+        "bias": "KO",
+        "cycle_time": 5,
+        "views": {
+            "robot_frontal": {
+                "name": "robot_frontal",
+                "camera_name": "camera_frontal"
+            },
+            "robot_cenital": {
+                "name": "robot_cenital",
+                "camera_name": "camera_cenital"
+            },
+            "frontal_1": {
+                "name": "frontal_1",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_2": {
+                "name": "frontal_2",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_3": {
+                "name": "frontal_3",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_4": {
+                "name": "frontal_4",
+                "camera_name": "camera_frontal"
+            },
+            "frontal_5": {
+                "name": "frontal_5",
+                "camera_name": "camera_frontal"
+            },
+            "cenital_1": {
+                "name": "cenital_1",
+                "camera_name": "camera_cenital"
+            },
+            "cenital_2": {
+                "name": "cenital_2",
+                "camera_name": "camera_cenital"
+            },
+            "cenital_3": {
+                "name": "cenital_3",
+                "camera_name": "camera_cenital"
+            },
+            "cenital_4": {
+                "name": "cenital_4",
+                "camera_name": "camera_cenital"
+            },
+            "cenital_5": {
+                "name": "cenital_5",
+                "camera_name": "camera_cenital"
+            }
+        },
+        "rois": {},
+        "parts": {},
+        "angles": {},
+        "distances": {},
+        "anomalies": {
+            "poro": {
+                "name": "poro",
+                "view": "robot_frontal",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "positivo": {
+                "name": "positivo",
+                "view": "frontal_1",
+                "threshold": 0.32,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "golpe": {
+                "name": "golpe",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "golpe_recuperable": {
+                "name": "golpe_recuperable",
+                "view": "frontal_1",
+                "threshold": 0.4,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "arena_dedo": {
+                "name": "arena_dedo",
+                "view": "frontal_4",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4"
+                ]
+            },
+            "ojo_tapado": {
+                "name": "ojo_tapado",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "bola_ojo": {
+                "name": "bola_ojo",
+                "view": "frontal_1",
+                "threshold": 0.25,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "corte": {
+                "name": "corte",
+                "view": "frontal_4",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "corte_vertical": {
+                "name": "corte_vertical",
+                "view": "frontal_4",
+                "threshold": 0.25,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "robot_frontal",
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "defecto_superficial": {
+                "name": "defecto_superficial",
+                "view": "frontal_1",
+                "threshold": 0.35,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "falta_llenado_6375": {
+                "name": "falta_llenado_6375",
+                "view": "frontal_1",
+                "threshold": 0.32,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "gota_dedo": {
+                "name": "gota_dedo",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "burbuja": {
+                "name": "burbuja",
+                "view": "frontal_1",
+                "threshold": 0.2,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "arrastre": {
+                "name": "arrastre",
+                "view": "frontal_1",
+                "threshold": 0.28,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "frontal_2",
+                    "frontal_3",
+                    "frontal_4",
+                    "frontal_5",
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            },
+            "arena_interior": {
+                "name": "arena_interior",
+                "view": "cenital_1",
+                "threshold": 0.5,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "cenital_1",
+                    "cenital_2",
+                    "cenital_3",
+                    "cenital_4",
+                    "cenital_5",
+                    "robot_cenital"
+                ]
+            }
+        }
+    },
+    "alicates": {
+        "model": "alicates",
+        "name": "alicates",
+        "views_sequence": [
+            [
+                "lateral_1"
+            ],
+            [
+                "frontal_1"
+            ],
+            [
+                "lateral_2"
+            ],
+            [
+                "lateral_3"
+            ],
+            [
+                "lateral_4"
+            ],
+            [
+                "lateral_5"
+            ],
+            [
+                "cenital_1"
+            ],
+            [
+                "cenital_2"
+            ]
+        ],
+        "results": [
+            "KO",
+            "REWORK",
+            "OK"
+        ],
+        "bias": "KO",
+        "cycle_time": 5,
+        "views": {
+            "frontal_1": {
+                "name": "frontal_1",
+                "camera_name": "camera_frontal"
+            },
+            "lateral_1": {
+                "name": "lateral_1",
+                "camera_name": "camera_lateral"
+            },
+
+            "lateral_2": {
+                "name": "lateral_2",
+                "camera_name": "camera_lateral"
+            },
+            "lateral_3": {
+                "name": "lateral_3",
+                "camera_name": "camera_lateral"
+            },
+            "lateral_4": {
+                "name": "lateral_4",
+                "camera_name": "camera_lateral"
+            },
+            "cenital_1": {
+                "name": "cenital_1",
+                "camera_name": "camera_cenital"
+            },
+            "cenital_2": {
+                "name": "cenital_2",
+                "camera_name": "camera_cenital"
+            },
+            "lateral_5": {
+                "name": "lateral_5",
+                "camera_name": "camera_lateral"
+            }
+        },
+        "rois": {},
+        "parts": {},
+        "angles": {},
+        "distances": {},
+        "anomalies": {
+            "picado_pequeno_dientes": {
+                "name": "picado_pequeno_dientes",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_1",
+                    "lateral_5"
+                ]
+            },
+            "picado_grande_dientes": {
+                "name": "picado_grande_dientes",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_1",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "poros": {
+                "name": "poros",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "falta_llenado_dientes": {
+                "name": "falta_llenado_dientes",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_1",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "falta_llenado": {
+                "name": "falta_llenado",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "golpes": {
+                "name": "golpes",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "bolas": {
+                "name": "bolas",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "arrastres": {
+                "name": "arrastres",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "ataque_bajo": {
+                "name": "ataque_bajo",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4"
+                ]
+            },
+            "ataque_alto": {
+                "name": "ataque_alto",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4"
+                ]
+            },
+            "positivo_impurezas": {
+                "name": "positivo_impurezas",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "rebabas": {
+                "name": "rebabas",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "piel_naranja": {
+                "name": "piel_naranja",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "revestimiento": {
+                "name": "revestimiento",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "corte": {
+                "name": "corte",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "saltado_ceras": {
+                "name": "saltado_ceras",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "gota_ceras": {
+                "name": "gota_ceras",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "pieza_doblada": {
+                "name": "pieza_doblada",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "union_fria": {
+                "name": "union_fria",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "golpes_zona_pasante": {
+                "name": "golpes_zona_pasante",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_4",
+                    "cenital_2"
+                ]
+            },
+            "dientes_finos": {
+                "name": "dientes_finos",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_1",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "material_pegado": {
+                "name": "material_pegado",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "taladro_obstruido": {
+                "name": "taladro_obstruido",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "KO",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "lateral_3",
+                    "lateral_4",
+                    "cenital_1",
+                    "cenital_2"
+                ]
+            },
+            "oxido": {
+                "name": "oxido",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "exceso_chorro": {
+                "name": "exceso_chorro",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "hudido": {
+                "name": "hudido",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "quemado_espatula": {
+                "name": "quemado_espatula",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            },
+            "hinchado": {
+                "name": "hinchado",
+                "view": "frontal_1",
+                "threshold": 0.3,
+                "ignore": false,
+                "bias": "REWORK",
+                "toclassify": false,
+                "results": [
+                    "KO",
+                    "REWORK",
+                    "OK"
+                ],
+                "views": [
+                    "frontal_1",
+                    "cenital_1",
+                    "cenital_2",
+                    "lateral_1",
+                    "lateral_2",
+                    "lateral_3",
+                    "lateral_4",
+                    "lateral_5"
+                ]
+            }
+        }
+    }
+}

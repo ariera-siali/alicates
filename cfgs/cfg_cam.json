@@ -1,0 +1,48 @@
+{
+    "camera_frontal": {
+        "connection": "genicam",
+        "serial_number": "FCQ21060076",
+        "cfg": "/cfgs/settings_FCQ21060076.json",
+        "timeout": 2.0,
+        "ip": null,
+        "hdr": {
+            "on": false,
+            "mode": "Debevec",
+            "gamma": 2.2,
+            "exposure_times": [7500, 15000, 30000]
+        },
+        "path_simulated": "/files/imgs/peq/frontal"
+
+    },
+
+    "camera_cenital": {
+        "connection": "genicam",
+        "serial_number": "FCQ21060104",
+        "timeout": 2.0,
+        "ip": null,
+        "cfg": "/cfgs/settings_FCQ21060104.json",
+        "hdr": {
+            "on": false,
+            "mode": "Debevec",
+            "gamma": 2.2,
+            "exposure_times": [7500, 15000, 30000]
+        },
+        "path_simulated": "/files/imgs/peq/cenital"
+
+    },
+    "camera_lateral": {
+        "connection": "genicam",
+        "serial_number": "FCQ22090961",
+        "timeout": 2.0,
+        "ip": null,
+        "cfg": null,
+        "hdr": {
+            "on": false,
+            "mode": "Debevec",
+            "gamma": 2.2,
+            "exposure_times": [7500, 15000, 30000]
+        },
+        "path_simulated": "/files/imgs/peq/cenital"
+
+    }
+}

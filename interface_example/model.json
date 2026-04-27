@@ -1,0 +1,141 @@
+{
+    "name": "pieza_6855",
+    "cycle_time": 5,
+    "views_sequence": [],
+    "views": {
+        "pos_robot": {
+            "name": "pos_robot",
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/cenital.txt"
+        },
+        "frontal_1": {
+            "name": "frontal_1",
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/frontal.txt"
+        },
+        "frontal_2": {
+            "name": "frontal_2",
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/frontal.txt"
+        },
+        "frontal_3": {
+            "name": "frontal_3",
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/frontal.txt"
+        },
+        "frontal_4": {
+            "name": "frontal_4",
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/frontal.txt"
+        },
+        "cenital": {
+            "name": "cenital",
+            "src": "http://camera-cenital:7000",
+            "src_cfg": "/cfgs/frontal.txt"
+        }
+    },
+    "parts": {},
+    "rois": {
+        "dedo": {
+            "name": "dedo_1",
+            "view": "frontal_1",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": true,
+            "views": ["frontal_1"]
+        },
+        "agujero_1": {
+            "name": "agujero",
+            "view": "frontal_2",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": false,
+            "toclassify": true,
+            "views": ["frontal_2"]
+        },
+        "agujero_2": {
+            "name": "agujero",
+            "view": "frontal_3",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": false,
+            "toclassify": true,
+            "views": ["frontal_3"]
+        },
+        "agujero_3": {
+            "name": "agujero",
+            "view": "frontal_4",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": false,
+            "toclassify": true,
+            "views": ["frontal_4"]
+        },
+        "agujero_pasante_1": {
+            "name": "agujero_pasante",
+            "view": "frontal_4",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": false,
+            "toclassify": true,
+            "views": ["frontal_4"]
+        },
+        "agujero_pasante_2": {
+            "name": "agujero_pasante",
+            "view": "frontal_4",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": false,
+            "toclassify": true,
+            "views": ["frontal_4"]
+        }
+    },
+    "anomalies": {
+        "positivo": {
+            "name": "positivo",
+            "view": "pos_robot",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": false,
+            "views": ["pos_robot", "frontal_1", "frontal_2", "frontal_3", "frontal_4", "cenital"]
+        },
+        "poro": {
+            "name": "poro",
+            "view": "pos_robot",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": false,
+            "views": ["pos_robot", "frontal_1", "frontal_2", "frontal_3", "frontal_4", "cenital"]
+        },
+        "mal_secado": {
+            "name": "mal_secado",
+            "view": "frontal_1",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": false,
+            "views": [ "frontal_1", "frontal_2", "frontal_3", "frontal_4"]
+        },
+        "corte": {
+            "name": "corte",
+            "view": "pos_robot",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": false,
+            "views": ["pos_robot", "frontal_1", "frontal_2", "frontal_3", "frontal_4", "cenital"]
+        },
+        "ojo-tapado": {
+            "name": "ojo-tapado",
+            "view": "pos_robot",
+            "threshold": 0.5,
+            "ignore": false,
+            "bias": true,
+            "toclassify": false,
+            "views": ["pos_robot", "frontal_1", "frontal_2", "frontal_3", "frontal_4", "cenital"]
+        }             
+    }
+}

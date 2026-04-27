@@ -1,0 +1,23 @@
+{
+    "yolo": {
+        "ia": "YOLO",
+        "url": "http://localhost:5001/",
+        "weights": "260320_ZF.pt",
+        "model_cfg": null,
+        "names": null
+    },
+    "yolo_alicates": {
+        "ia": "YOLO",
+        "url": "http://localhost:5002/",
+        "weights": "260406_Alicates.pt",
+        "model_cfg": null,
+        "names": null
+    },
+    "detectron2": {
+        "ia": "DETECTRON2",
+        "url": "http://localhost:9001/",
+        "weights": "dedo/ecrimesa_dedo_29_sept_2022.pth",
+        "model_cfg": "dedo/ecrimesa_dedo_29_sept_2022.yaml",
+        "names": "dedo/names.txt"
+    }
+}

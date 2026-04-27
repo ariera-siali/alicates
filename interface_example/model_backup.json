@@ -1,0 +1,142 @@
+{
+    "name": "modelo",
+    "views": {
+        "frontal": {
+            "name": "frontal",
+            "image": null,
+            "src": "http://camera-frontal:5000",
+            "src_cfg": "/cfgs/frontal.txt"
+        },
+        "cenital": {
+            "name": "cenital",
+            "image": null,
+            "src": "http://camera-cenital:7000",
+            "src_cfg": "/cfgs/cenital.txt"
+        }
+    },
+    "parts": {
+        "tornillo_purga": {
+            "name": "tornillo_purga",
+            "ok": false
+        }
+    },
+    "rois": {
+        "tornillo_purga1": {
+            "name": "tornillo_purga'",
+            "ok": false,
+            "view_name": "frontal",
+            "part_name": "tornillo_purga",
+            "image": null,
+            "confidence_classification": 0.8627929688,
+            "confidence_detection": 0.890625,
+            "toclassify": true,
+            "detection": {
+                "name": "tornillo_purga'",
+                "confidence": 0.890625,
+                "view": "frontal"
+            },
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": false,
+            "threshold": 0.5,
+            "bias": true
+        },
+        "tornillo_purga2": {
+            "name": "tornillo_purga'",
+            "ok": false,
+            "view_name": "frontal",
+            "part_name": "tornillo_purga",
+            "image": null,
+            "confidence_classification": null,
+            "confidence_detection": null,
+            "toclassify": true,
+            "detection": null,
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": false,
+            "threshold": 0.5,
+            "bias": true
+        },
+        "tornillo_purga3": {
+            "name": "tornillo_purga'",
+            "ok": false,
+            "view_name": "cenital",
+            "part_name": "tornillo_purga",
+            "image": null,
+            "confidence_classification": 0.8627929688,
+            "confidence_detection": 0.890625,
+            "toclassify": true,
+            "detection": {
+                "name": "tornillo_purga'",
+                "confidence": 0.890625,
+                "view": "cenital"
+            },
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": true,
+            "threshold": 0.6,
+            "bias": true
+        },
+        "orejeta": {
+            "name": "orejeta",
+            "ok": false,
+            "view_name": "cenital",
+            "part_name": null,
+            "image": null,
+            "confidence_classification": 0.95703125,
+            "confidence_detection": 0.9306640625,
+            "toclassify": true,
+            "detection": {
+                "name": "orejeta",
+                "confidence": 0.9306640625,
+                "view": "cenital"
+            },
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": false,
+            "threshold": 0.6,
+            "bias": true
+        },
+        "tornillo_columna_apriete_1": {
+            "name": "tornillo_columna_apriete",
+            "ok": true,
+            "view_name": "frontal",
+            "part_name": null,
+            "image": null,
+            "confidence_classification": 0.9833984375,
+            "confidence_detection": 0.9086914062,
+            "toclassify": true,
+            "detection": {
+                "name": "tornillo_columna_apriete",
+                "confidence": "0.9086914062",
+                "view": "frontal"
+            },
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": false,
+            "threshold": 0.5,
+            "bias": true
+        }
+    },
+    "anomalies": {
+        "tornillo_columna_apriete_1": {
+            "name": "tornillo_columna_apriete",
+            "ok": true,
+            "view_name": "frontal",
+            "image": null,
+            "confidence_classification": 0.9833984375,
+            "confidence_detection": 0.9086914062,
+            "toclassify": true,
+            "detection": {
+                "name": "tornillo_columna_apriete",
+                "confidence": 0.9086914062,
+                "view": "frontal"
+            },
+            "margin": 0,
+            "defect_type": "unknown",
+            "ignore": false,
+            "threshold": 0.5,
+            "bias": true
+        }
+    }
+}

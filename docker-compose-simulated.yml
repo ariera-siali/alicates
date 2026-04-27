@@ -1,0 +1,180 @@
+version: '2.3'
+
+services:
+  main:
+    build:
+      context: .
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    env_file: 
+      - .env
+    environment:
+      - LOGLEVEL=DEBUG
+      - PYTHONUNBUFFERED=0
+      - DISPLAY=unix$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - PLC_CONNECTION_TYPE=simulated
+    volumes:
+      - ./cfgs/:/cfgs/ # cfgs
+      - ./src/:/src/ # source code
+      - ./logs/:/logs/ # logs
+      - ./files/:/files/ # files
+      - /tmp/.X11-unix/:/tmp/.X11-unix
+      - /etc/localtime:/etc/localtime:ro  # timezone
+      - /etc/timezone:/etc/timezone:ro  # timezone
+      - /run/udev:/run/udev:ro  # pycam usb
+      - /dev/:/dev/  # pycam usb
+    privileged: true
+    device_cgroup_rules:
+      - 'a 189:* rwm'  # pycam usb
+    network_mode: "host"  # pycam ethernet
+    entrypoint: [ "python", "-u", "/src/main.py"]
+
+  api-yolo:
+    image: siali/yolov5_inference_api:x86_64_10
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://api-yolo:5001/healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - "./weights:/weights/"
+    environment: 
+      # Not supported in Jetson
+      - PYTORCH_VRAM_LIMIT=1
+    stdin_open: true
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5001", "--debug"]
+
+  api-yolo-alicates:
+    image: siali/yolov8-api:1.7.5
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    ports:
+    - "5002:5002"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://api-yolo-alicates:5002/healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - "./weights/:/app/weights/"
+    environment:
+      # Not supported in Jetson
+      - PYTORCH_VRAM_LIMIT=0.7
+    stdin_open: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5002"]
+  api-detectron2:
+    image: siali/detectron2-inference-api:x86_64_2
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+              - gpu
+    shm_size: "8gb"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ./weights/:/home/appuser/detectron2_repo/weights
+    environment:
+      - DISPLAY=$DISPLAY
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - "9001:9001"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+      - 4.4.4.4
+      - 1.1.1.1
+    restart: unless-stopped
+    stdin_open: true
+    entrypoint: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "9001", "--debug"]     
+
+  proxy:
+    build:
+      context: ./proxy/
+    restart: unless-stopped
+    ports:
+      - 8000:80
+
+  client:
+    image: siali/rely-client:1.5.1
+    tty: true
+    restart: unless-stopped
+
+  backend:
+    image: siali/rely-backend:1.3.3
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Madrid
+    stdin_open: true
+    ports:
+      - 9999:9999
+    depends_on:
+      - mongo_db
+    volumes:
+      - ./logs:/logs
+      - /etc/localtime:/etc/localtime:ro  # timezone
+      - /etc/timezone:/etc/timezone:ro  # timezone
+    env_file:
+      - .env
+    tty: true
+    command: python main.py
+
+  mongo_db:
+    image: mongo:6.0.4
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - 27021:27017
+    restart: unless-stopped
+    entrypoint: [ "/usr/bin/mongod", "--bind_ip_all", "--replSet", "dbrs" ]
+    # logging:
+    #   driver: none
+
+  mongo-express:
+    image: mongo-express:1.0.0-alpha.4
+    restart: unless-stopped
+    ports:
+      - 8081:8081
+    depends_on:
+      - mongo_db
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo_db/?replicaSet=dbrs
+    # logging:
+    #   driver: none
+
+  mongo_init:
+    image: mongo:6.0.4
+    restart: "no"
+    depends_on:
+      - mongo_db
+    volumes:
+      - ./mongodb/rs-init.sh:/scripts/rs-init.sh
+    command: sh /scripts/rs-init.sh
+
+volumes:
+  mongodb_data:
